@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Lighthouse — a point-and-click rescue</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720"></canvas>
+
+  <div id="topbar">
+    <div id="objective"><span id="objective-label">Goal</span><span id="objective-text">Light the lamp before the Arunika reaches the rocks.</span></div>
+    <div id="ship-meter" title="How close the ship is to the rocks">
+      <span id="ship-meter-label">Arunika</span>
+      <span id="ship-pips"></span>
+    </div>
+    <div id="clock">00:00</div>
+  </div>
+
+  <div id="room-tabs"></div>
+
+  <div id="dialogue" class="hidden">
+    <div id="dialogue-name">Wirya</div>
+    <div id="dialogue-text"></div>
+    <div id="dialogue-next">click ▸</div>
+  </div>
+
+  <div id="hint-panel" class="hidden">
+    <div id="hint-title">Hint</div>
+    <div id="hint-text"></div>
+    <button id="hint-more" type="button">Tell me more</button>
+    <button id="hint-close" type="button">Close</button>
+  </div>
+
+  <div id="bottombar">
+    <div id="verbs">
+      <button type="button" data-verb="look" class="verb">👁 Look</button>
+      <button type="button" data-verb="take" class="verb">✋ Take</button>
+      <button type="button" data-verb="use" class="verb">🔧 Use</button>
+      <button type="button" data-verb="talk" class="verb">💬 Talk</button>
+    </div>
+    <div id="inventory"><span id="inventory-empty">Your pockets are empty.</span></div>
+    <div id="tools">
+      <button id="hint-button" type="button">💡 Hint</button>
+      <button id="sound-button" type="button">🔊 Sound</button>
+      <button id="help-button" type="button">? Help</button>
+    </div>
+  </div>
+
+  <div id="cursor-label" class="hidden"></div>
+
+  <div id="title-screen">
+    <div id="title-card">
+      <h1>The Last Lighthouse</h1>
+      <p class="tagline">A storm. A dark lamp. One ship running for the rocks.</p>
+      <p>You are <strong>Wirya</strong>, keeper of the last lighthouse on Tanjung Jati.
+      The passenger ship <em>Arunika</em> is coming in through the storm — and your lamp is dead.
+      Find what you need, mend the lamp, and turn its light on the water before she reaches the reef.</p>
+      <ul class="how">
+        <li><strong>Click</strong> a glowing hotspot to walk there and use it.</li>
+        <li><strong>Click an object</strong> in your pockets, then click where to use it.</li>
+        <li><strong>Look / Take / Use / Talk</strong> buttons change what a click means.</li>
+        <li><strong>Keys:</strong> ← → walk · Tab picks a hotspot · Enter uses it · 1–4 change rooms · H hint · M mute.</li>
+        <li>Stuck? The <strong>Hint</strong> button always knows the next step. The ship only nears the rocks when you solve something — take your time.</li>
+      </ul>
+      <button id="start-button" type="button">Begin the night watch</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="hidden">
+    <div id="end-card">
+      <h1 id="end-title">Dawn</h1>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <button id="restart-button" type="button">Play again</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
